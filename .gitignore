@@ -1,0 +1,18 @@
+# Node / React
+node_modules/
+dist/
+build/
+.env
+.env.local
+
+# .NET / ASP.NET
+bin/
+obj/
+.vs/
+*.user
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+venv/
+.venv/

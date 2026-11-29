@@ -1,0 +1,58 @@
+# Test your FastAPI endpoints
+
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+
+# Прогноз стоимости квартиры
+POST http://127.0.0.1:8000/predict
+Content-Type: application/json
+
+{
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "sqm": 150,
+  "city": "Qusar"
+}
+
+###
+
+# Добавление одной квартиры (PriceAZN — известная цена пользователя)
+POST http://127.0.0.1:8000/apartments
+Content-Type: application/json
+
+{
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "sqm": 100.5,
+  "city": "Baku",
+  "priceAZN": 250000
+}
+
+###
+
+# Импорт квартир из CSV (multipart/form-data; см. файл ниже)
+POST http://127.0.0.1:8000/apartments/import
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="import.csv"
+Content-Type: text/csv
+
+PriceAZN,Bedrooms,Bathrooms,Sqm,City
+250000,3,2,110,Baku
+145000,2,1,85,Sumqayit
+--WebAppBoundary--
+
+###
+
+# Количество записей в датасете
+GET http://127.0.0.1:8000/apartments/count
+Accept: application/json
+
+###
+
+# Переобучение модели
+POST http://127.0.0.1:8000/retrain
+

@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ASP.NET Backend",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "dotnet run",
+      "cwd": "${workspaceFolder}/APIs/AI 10. Price Prediction WEB API/AI 10. Price Prediction WEB API"
+    },
+    {
+      "name": "FastAPI Backend",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "main:app",
+        "--reload",
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}/APIs/AI 10. AI Fast API",
+      "jinja": true
+    },
+    {
+      "name": "React Frontend",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --open",
+      "cwd": "${workspaceFolder}/UI/ai_10_price_prediction_site"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Start All (3-in-1)",
+      "configurations": [
+        "ASP.NET Backend",
+        "FastAPI Backend",
+        "React Frontend"
+      ],
+      "stopAll": true
+    }
+  ]
+}
